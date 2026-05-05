@@ -1,0 +1,31 @@
+services:
+  n8n:
+    image: n8nio/n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - tum_output:/app/output
+    environment:
+      - N8N_SECURE_COOKIE=false
+    depends_on:
+      - tum-digest
+
+  tum-digest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: "no"
+    volumes:
+      - ./config.yml:/app/config.yml:ro
+      - ./.env:/app/.env:ro
+      - tum_output:/app/output
+    environment:
+      - HEADLESS=true
+      - NO_SANDBOX=1
+    entrypoint: ["sleep", "infinity"]
+
+volumes:
+  n8n_data:
+  tum_output:

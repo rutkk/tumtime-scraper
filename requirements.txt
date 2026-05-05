@@ -1,0 +1,10 @@
+auto-editor
+requests
+selenium
+selenium-requests
+BeautifulSoup4
+PyYAML
+pytest
+pytest-xdist
+pytest-rerunfailures
+python-dotenv
